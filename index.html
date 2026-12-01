@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of a data scientist." />
+  <title>Alex Morgan — Data Scientist</title>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: #11151b;
+      --surface-2: #171c23;
+      --text: #eef2f6;
+      --muted: #9aa5b1;
+      --line: #252c35;
+      --accent: #72e0b5;
+      --accent-2: #b4f2da;
+      --max: 1120px;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 15, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: auto;
+      min-height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: var(--accent);
+    }
+    .brand::before { content: "./"; color: var(--muted); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links > li { position: relative; }
+    .nav-link {
+      display: block;
+      padding: 10px 14px;
+      color: var(--muted);
+      border-radius: 8px;
+      transition: .2s ease;
+    }
+    .nav-link:hover, .nav-link:focus-visible {
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 260px;
+      padding: 8px;
+      background: rgba(17, 21, 27, .98);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: .18s ease;
+    }
+    .projects:hover .dropdown,
+    .projects:focus-within .dropdown,
+    .projects.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .dropdown a:hover, .dropdown a:focus-visible {
+      color: var(--text);
+      background: var(--surface-2);
+      outline: none;
+    }
+    .dropdown span { color: var(--accent); margin-right: 8px; }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    main { max-width: var(--max); margin: auto; padding: 0 24px; }
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      align-items: center;
+      padding: 90px 0 110px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: .82rem;
+      margin-bottom: 24px;
+    }
+    h1 {
+      max-width: 850px;
+      font-size: clamp(2.8rem, 8vw, 6.7rem);
+      line-height: .95;
+      letter-spacing: -.075em;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 700px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.25rem);
+    }
+    .accent { color: var(--accent); }
+    .cursor {
+      display: inline-block;
+      width: .65ch;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: -.1em;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+    .button {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 11px 16px;
+      border-radius: 8px;
+      color: var(--text);
+      transition: .2s ease;
+    }
+    .button.primary {
+      border-color: var(--accent);
+      color: #07100c;
+      background: var(--accent);
+    }
+    .button:hover { transform: translateY(-1px); }
+
+    section {
+      padding: 100px 0;
+      border-top: 1px solid var(--line);
+    }
+    .section-label {
+      color: var(--accent);
+      font-size: .8rem;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -.06em;
+      margin-bottom: 28px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      min-height: 230px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: .2s ease;
+    }
+    .card:hover { border-color: #3b4652; transform: translateY(-3px); }
+    .card-number { color: var(--accent); font-size: .8rem; }
+    .card h3 { margin: 34px 0 10px; }
+    .card p { color: var(--muted); font-size: .88rem; }
+
+    .about {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 24px 48px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+    .small { color: #69737e; font-size: .75rem; }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 76px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(17,21,27,.98);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .nav-links.active { display: flex; }
+      .dropdown {
+        position: static;
+        width: auto;
+        margin-top: 4px;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+      }
+      .projects.open .dropdown { display: block; }
+      .hero { min-height: auto; padding: 100px 0 110px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#home">alex.morgan</a>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">
+        menu
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li class="projects">
+          <a class="nav-link" href="#projects" aria-haspopup="true">Projects</a>
+          <div class="dropdown" aria-label="Project pages">
+            <a href="project-sales-forecasting.html"><span>01</span>Sales Forecasting</a>
+            <a href="project-customer-churn.html"><span>02</span>Customer Churn</a>
+            <a href="project-nlp.html"><span>03</span>NLP Classification</a>
+            <a href="project-experiment.html"><span>04</span>A/B Experimentation</a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">$ whoami</div>
+        <h1>Data scientist<br><span class="accent">building signal</span><span class="cursor"></span></h1>
+        <p class="lead">
+          I turn messy data into clear decisions—using statistics, machine learning,
+          and thoughtful engineering to solve problems that matter.
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="#projects">View projects →</a>
+          <a class="button" href="#about">About me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">01 / SELECTED WORK</div>
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <a class="card" href="project-sales-forecasting.html">
+          <div class="card-number">01</div>
+          <h3>Sales Forecasting</h3>
+          <p>Time-series modeling and uncertainty estimation for demand planning.</p>
+        </a>
+        <a class="card" href="project-customer-churn.html">
+          <div class="card-number">02</div>
+          <h3>Customer Churn</h3>
+          <p>Predictive modeling that identifies high-risk customers and key drivers.</p>
+        </a>
+        <a class="card" href="project-nlp.html">
+          <div class="card-number">03</div>
+          <h3>NLP Classification</h3>
+          <p>Text classification pipeline for turning unstructured feedback into insight.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-label">02 / ABOUT</div>
+      <h2>Curious by default.</h2>
+      <p class="about">
+        I'm a data scientist interested in the intersection of statistics, computation,
+        and real-world decision making. My work spans exploratory analysis, predictive
+        modeling, experimentation, and data visualization. I care about rigorous methods
+        and simple explanations—and I like building tools people actually use.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="small">© 2026 Alex Morgan · Data Scientist</div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("#nav-menu");
+    const projects = document.querySelector(".projects");
+
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("active");
+      toggle.setAttribute("aria-expanded", open);
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", (event) => {
+        if (window.innerWidth <= 760 && link.parentElement.classList.contains("projects")) {
+          event.preventDefault();
+          projects.classList.toggle("open");
+          return;
+        }
+        nav.classList.remove("active");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!projects.contains(event.target)) projects.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
